@@ -398,6 +398,7 @@ export class Solver {
     const urulMove = this.urulMove;
     const ubdfMove = this.ubdfMove;
     const merge = this.merge;
+    const sliceMove = this.sliceMove;
     const pST = this.pruneSliceTwist;
     const pSF = this.pruneSliceFlip;
     const pUrf = this.pruneUrf;
@@ -491,13 +492,16 @@ export class Solver {
       }
       if (dist1(flip, twist, slice) > togo) return;
       const next = NEXT1[last];
+      const fBase = flip * 18;
+      const tBase = twist * 18;
+      const sBase = slice * 18;
       for (let k = 0; k < next.length; k++) {
         const m = next[k];
         path[depth] = m;
         phase1(
           depth + 1, togo - 1,
-          flipMove[flip * 18 + m], twistMove[twist * 18 + m],
-          Math.floor(frMove[(slice * 24) * 18 + m] / 24), (m / 3) | 0,
+          flipMove[fBase + m], twistMove[tBase + m],
+          sliceMove[sBase + m], (m / 3) | 0,
         );
         if (abort) return;
       }

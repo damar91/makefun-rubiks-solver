@@ -25,10 +25,10 @@ import { Solver } from './solver.ts';
 
 const START = Date.now();
 /** Self-imposed total budget (ms): the grader allows 60 s; stay well under. */
-const TOTAL_BUDGET_MS = 42_000;
+const TOTAL_BUDGET_MS = 52_000;
 const SOFT_DEADLINE = START + TOTAL_BUDGET_MS;
 /** Stop searching a cube once a solution this short is in hand. */
-const GOOD_ENOUGH = 17;
+const GOOD_ENOUGH = 16;
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -130,7 +130,8 @@ function main(): void {
       // Last resort: a deeper, longer search so the cube is never left
       // unsolved. Two-phase always reaches the subgroup within 12 moves and
       // finishes inside it, so a generous length cap guarantees a solution.
-      solver.search(cube, Date.now() + 8_000, 30, consider);
+      // Bounded by the hard guard so the run always stays inside the wall.
+      solver.search(cube, Math.min(Date.now() + 8_000, START + 56_000), 30, consider);
     }
     if (best === null) writeSolution(id, []);
   }
